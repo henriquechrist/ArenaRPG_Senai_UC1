@@ -48,6 +48,13 @@ public class Personagem {
         }
     }
 
+public void curar(int quantidade) {
+    if (quantidade > 0) {
+        vida = Math.min(vidaInicial, vida + quantidade);
+    }
+}
+
+
     @Override
     public String toString() {
         return "Personagem{"
