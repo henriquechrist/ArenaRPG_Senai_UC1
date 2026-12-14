@@ -3,7 +3,7 @@
 ## Identificacao do projeto
 
 - **Nome do projeto:** ARAM
-- **Alunos:** Felipe Cordeiro, Henrique Chris, Igor Santana e Yago Pinto
+- **Alunos:** Felipe Cordeiro, Henrique Christ, Igor Santana e Yago Pinto
 - **Curso:** Desenvolvimento de Sistemas
 - **Professor(a):** Paulo Eduardo Santos
 - **Instituicao/unidade:** SENAI Petrópolis
@@ -32,19 +32,27 @@ arrays, ciclos e entrada de dados pelo console.
 
 ## Sistema de combate D20
 
-Cada ataque, do jogador ou de um inimigo, rola um dado de vinte lados (D20).
-O resultado define o efeito do ataque:
+Cada ataque rola um dado de vinte lados (D20). O jogador e os inimigos usam
+regras diferentes para manter as ondas equilibradas.
 
-- **1 a 5:** o ataque erra e nao causa dano.
-- **6 a 9:** o dano base e multiplicado por 1,2.
-- **10 a 19:** o dano base e multiplicado por 1,5.
-- **20:** instakill; o alvo e derrotado imediatamente.
+**Ataques do jogador:**
 
-Nos resultados de 6 a 19, o dano base e multiplicado e arredondado; depois, a
-defesa do alvo e descontada. O dano minimo aplicado e 1. O codigo usa
-`java.util.Random` exclusivamente para simular a rolagem imprevisivel do D20.
-Assim, os efeitos dos ataques variam como em uma partida de RPG; os nomes dos
-inimigos continuam em sequencia e nao usam sorteio.
+- **1 a 5:** erra e nao causa dano.
+- **6 a 9:** dano base multiplicado por 1,2.
+- **10 a 19:** dano base multiplicado por 1,5.
+- **20:** instakill; derrota o alvo imediatamente.
+
+**Ataques dos inimigos:**
+
+- **1 a 10:** erra e nao causa dano.
+- **11 a 19:** dano base multiplicado por 0,5.
+- **20:** dano base sem multiplicador; nao causa instakill.
+
+Nos ataques que causam dano, a defesa do alvo e descontada depois da
+multiplicacao, e o dano minimo aplicado e 1. Os inimigos erram com mais
+frequencia e causam menos dano para compensar os tres ataques por turno. O
+codigo usa `java.util.Random` exclusivamente para simular a rolagem do D20; os
+nomes dos inimigos continuam em sequencia e nao usam sorteio.
 
 ## Classes de personagem
 

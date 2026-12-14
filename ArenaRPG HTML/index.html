@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARAM • Arena RPG</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="sky"></div><canvas id="embers"></canvas>
+<main id="home">
+<canvas id="logo" width="129" height="34" role="img" aria-label="ARAM"></canvas>
+<div class="subtitle"><i></i>ARENA RPG<i></i></div>
+<nav>
+<button class="gold" onclick="choose()"><span data-icon="swords"></span>Jogar</button>
+<button onclick="guide()"><span data-icon="book"></span>Como jogar</button>
+<button onclick="about()"><span data-icon="info"></span>Sobre</button>
+</nav>
+</main>
+<footer><span data-icon="cup"></span> Recorde <strong id="best"></strong></footer>
+<section id="arena" hidden>
+<header><b id="wave"></b><span id="score"></span></header>
+<div id="dice" hidden><canvas id="die" width="200" height="200" aria-hidden="true"></canvas><b id="roller"></b></div>
+<div id="stage"></div>
+<div id="controls"><div id="message" aria-live="polite"></div>
+<div class="row"><button onclick="pauseGame()">Menu</button><button class="gold" id="attack" onclick="turn()">Atacar</button><button id="store" onclick="shop()" title="Loja da Yumi • Poção de cura por 2 moedas"><svg viewBox="0 0 16 18" aria-hidden="true"><path fill="#ffc571" d="M5 0h6v3H5z"/><path fill="#ffeccc" d="M4 3h8v2h-1v2h2v2h2v6h-2v2H3v-2H1V9h2V7h2V5H4z"/><path fill="#ed4265" d="M3 10h10v5H3zM5 8h6v2H5z"/><path fill="white" d="M4 10h2v3H4z"/></svg>Loja</button><button onclick="escapeWave()">Fugir</button></div></div>
+</section>
+<aside>
+<button id="sound" onclick="toggleAudio()" aria-label="Som" title="Som"></button>
+<button id="full" onclick="fullscreen()" aria-label="Tela cheia" title="Tela cheia" data-icon="full"></button>
+</aside>
+<dialog id="modal"></dialog>
+<script src="arte.js"></script>
+<script src="jogo.js"></script>
+</body></html>

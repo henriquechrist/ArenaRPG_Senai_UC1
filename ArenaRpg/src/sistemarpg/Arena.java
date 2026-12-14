@@ -61,23 +61,27 @@ public class Arena {
     // Aplica o dano do atacante, descontando a defesa do alvo.
     public void atacar(Personagem atacante, Personagem alvo) {
         int resultadoDado = DADO.nextInt(20) + 1;
+        boolean inimigoAtacando = atacante instanceof Inimigo;
 
         System.out.println("\n" + atacante.getNome()
                 + " rolou " + resultadoDado + " no D20.");
 
-        if (resultadoDado <= 5) {
+        int limiteErro = inimigoAtacando ? 10 : 5;
+        if (resultadoDado <= limiteErro) {
             System.out.println("Errou! O ataque nao causou dano.");
             return;
         }
 
         int vidaAntes = alvo.getVida();
-        if (resultadoDado == 20) {
+        if (resultadoDado == 20 && !inimigoAtacando) {
             System.out.println("INSTAKILL! " + alvo.getNome()
                     + " foi derrotado instantaneamente!");
             alvo.receberDano(alvo.getVida());
         } else {
             double multiplicador;
-            if (resultadoDado <= 9) {
+            if (inimigoAtacando) {
+                multiplicador = resultadoDado == 20 ? 1.0 : 0.5;
+            } else if (resultadoDado <= 9) {
                 multiplicador = 1.2;
             } else {
                 multiplicador = 1.5;
@@ -92,6 +96,9 @@ public class Arena {
                 dano = 1;
             }
             alvo.receberDano(dano);
+            if (inimigoAtacando && resultadoDado == 20) {
+                System.out.println("Acerto forte do inimigo!");
+            }
         }
 
         int vidaPerdida = vidaAntes - alvo.getVida();
