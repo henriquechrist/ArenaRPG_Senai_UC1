@@ -1,3 +1,4 @@
+package sistemarpg;
 public class Personagem {
     private String nome;
     private int nivel;
@@ -38,7 +39,13 @@ public class Personagem {
     }
 
     public void receberDano(int dano) {
-        vida = Math.max(0, vida - Math.max(0, dano));
+        if (dano > 0) {
+            if (dano >= vida) {
+                vida = 0;
+            } else {
+                vida -= dano;
+            }
+        }
     }
 
     @Override
