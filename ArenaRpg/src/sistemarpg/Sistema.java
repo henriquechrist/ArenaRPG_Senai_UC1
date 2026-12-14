@@ -1,3 +1,4 @@
+
 package sistemarpg;
 
 import java.util.Scanner;
@@ -67,11 +68,10 @@ public class Sistema {
         int abates = 0;
         int moedas = 0;
         int nivelInimigos = 1;
-        boolean continuar = true;
         Inimigo[] inimigos = criarOnda(arena, nivelInimigos);
         anunciarOnda(jogador, nivelInimigos);
 
-        while (jogador.getVida() > 0 && continuar) {
+        while (jogador.getVida() > 0) {
             System.out.println("\n===== TURNO DE BATALHA =====");
             mostrarInimigos(inimigos);
             System.out.println("Sua vida: " + jogador.getVida()
@@ -84,8 +84,7 @@ public class Sistema {
             int opcao = Integer.parseInt(scanner.nextLine());
 
             if (opcao == 0) {
-                continuar = false;
-                continue;
+                break;
             }
 
             if (opcao == 2) {
@@ -100,7 +99,7 @@ public class Sistema {
                     nivelInimigos--;
                 }
                 System.out.println("Voce perdeu a onda. A fuga nao concede "
-                        + "moedas nem nivel.");
+                        + "moedas nem nivel; suas moedas atuais sao mantidas.");
                 System.out.println("A proxima onda sera nivel "
                         + nivelInimigos + ".");
                 moedas = abrirLojaYumi(jogador, moedas, scanner);
@@ -224,10 +223,14 @@ public class Sistema {
         System.out.println("\n===== LOJA DA YUMI =====");
         System.out.println("Pocao: recupera metade da vida maxima e custa "
                 + custoPocao + " moedas.");
-        System.out.println("Voce tem " + moedas + " moedas.");
+        System.out.println("Voce tem " + moedas
+                + (moedas == 1 ? " moeda." : " moedas."));
 
         if (maximoCompras == 0) {
-            System.out.println("Voce precisa de 2 moedas para comprar uma pocao.");
+            int faltam = custoPocao - moedas;
+            System.out.println("Falta" + (faltam == 1 ? " " : "m ")
+                    + faltam + (faltam == 1 ? " moeda" : " moedas")
+                    + " para comprar uma pocao.");
             return moedas;
         }
         if (jogador.getVida() == jogador.getVidaInicial()) {

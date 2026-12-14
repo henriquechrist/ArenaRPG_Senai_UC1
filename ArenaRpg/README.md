@@ -4,7 +4,7 @@
 
 - **Nome do projeto:** ARAM
 - **Alunos:** Felipe Cordeiro, Henrique Chris, Igor Santana e Yago Pinto
-- **Curso:** Desenvolimento de Sistemas
+- **Curso:** Desenvolvimento de Sistemas
 - **Professor(a):** Paulo Eduardo Santos
 - **Instituicao/unidade:** SENAI Petrópolis
 
@@ -23,9 +23,9 @@ arrays, ciclos e entrada de dados pelo console.
 4. Cada onda tem tres inimigos. Escolha um alvo para atacar; os inimigos vivos
    contra-atacam no turno.
 5. Cada inimigo derrotado concede uma moeda. A cada cinco abates, o jogador e
-   os inimigos restantes sobem de nivel.
+   os inimigos restantes sobem de nivel e a loja da Yumi fica disponivel.
 6. A loja da Yumi vende pocoes por 2 moedas. Cada pocao recupera metade da vida
-   maxima do personagem.
+   maxima do personagem. A loja tambem aparece quando o jogador foge.
 7. Fugir encerra a onda atual, nao concede moeda pela fuga e reduz o nivel da
    proxima onda (sem passar do nivel 1).
 8. Ao encerrar o jogo ou ser derrotado, o programa exibe o relatorio da partida.
@@ -33,21 +33,26 @@ arrays, ciclos e entrada de dados pelo console.
 ## Sistema de combate D20
 
 Cada ataque, do jogador ou de um inimigo, rola um dado de vinte lados (D20).
-O nivel do atacante e somado ao resultado do dado; o ataque acerta quando esse
-total atinge pelo menos `10 + defesa do alvo`. Um resultado natural 1 sempre erra,
-e um resultado natural 20 e um acerto critico que dobra o dano.
+O resultado define o efeito do ataque:
 
-O codigo usa `java.util.Random` exclusivamente para simular a rolagem
-imprevisivel do D20. Isso permite que os ataques acertem, errem ou sejam criticos
-de forma variada, como em uma partida de RPG. Os nomes dos inimigos continuam em
-sequencia e nao usam sorteio.
+- **1 a 5:** o ataque erra e nao causa dano.
+- **6 a 9:** o dano base e multiplicado por 1,2.
+- **10 a 19:** o dano base e multiplicado por 1,5.
+- **20:** instakill; o alvo e derrotado imediatamente.
+
+Nos resultados de 6 a 19, o dano base e multiplicado e arredondado; depois, a
+defesa do alvo e descontada. O dano minimo aplicado e 1. O codigo usa
+`java.util.Random` exclusivamente para simular a rolagem imprevisivel do D20.
+Assim, os efeitos dos ataques variam como em uma partida de RPG; os nomes dos
+inimigos continuam em sequencia e nao usam sorteio.
 
 ## Classes de personagem
 
-- **Guerreiro:** dano baseado no nivel e na forca.
-- **Mago:** dano baseado no nivel e no poder magico.
-- **Arqueiro:** dano baseado no nivel e na precisao.
-- **Barbaro:** causa dano dobrado quando sua vida fica abaixo da metade.
+- **Guerreiro:** vida `60 + nivel x 10`, defesa 8, dano `nivel x 2 + forca x 3`.
+- **Mago:** vida `40 + nivel x 10`, defesa 3, dano `nivel x 2 + poder magico x 4`.
+- **Arqueiro:** vida `50 + nivel x 10`, defesa 5, dano `nivel x 3 + precisao x 3`.
+- **Barbaro:** vida `70 + nivel x 10`, defesa 4, dano `nivel x 2 + furia x 3`;
+  causa dano dobrado quando sua vida fica abaixo da metade.
 - **Inimigo:** personagem generico com nome de exemplo, nivel, vida, defesa e
   dano proprios.
 

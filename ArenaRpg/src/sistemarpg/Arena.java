@@ -59,48 +59,50 @@ public class Arena {
     }
 
     // Aplica o dano do atacante, descontando a defesa do alvo.
-    public int atacar(Personagem atacante, Personagem alvo) {
+    public void atacar(Personagem atacante, Personagem alvo) {
         int resultadoDado = DADO.nextInt(20) + 1;
-        int totalAtaque = resultadoDado + atacante.getNivel();
-        int dificuldade = 10 + alvo.getDefesa();
 
-        System.out.println("\n" + atacante.getNome() + " rola o D20: "
-                + resultadoDado + " + nivel " + atacante.getNivel()
-                + " = " + totalAtaque + " (dificuldade " + dificuldade + ").");
+        System.out.println("\n" + atacante.getNome()
+                + " rolou " + resultadoDado + " no D20.");
 
-        if (resultadoDado == 1
-                || (resultadoDado != 20 && totalAtaque < dificuldade)) {
-            if (resultadoDado == 1) {
-                System.out.println("Falha critica! O ataque errou.");
-            } else {
-                System.out.println("O ataque errou.");
-            }
-            return 0;
-        }
-
-        int dano = atacante.calcularDano() - alvo.getDefesa();
-        if (dano < 1) {
-            dano = 1;
-        }
-        if (resultadoDado == 20) {
-            dano *= 2;
-            System.out.println("Acerto critico! Dano dobrado.");
-        } else {
-            System.out.println("Ataque acertou!");
+        if (resultadoDado <= 5) {
+            System.out.println("Errou! O ataque nao causou dano.");
+            return;
         }
 
         int vidaAntes = alvo.getVida();
-        alvo.receberDano(dano);
+        if (resultadoDado == 20) {
+            System.out.println("INSTAKILL! " + alvo.getNome()
+                    + " foi derrotado instantaneamente!");
+            alvo.receberDano(alvo.getVida());
+        } else {
+            double multiplicador;
+            if (resultadoDado <= 9) {
+                multiplicador = 1.2;
+            } else {
+                multiplicador = 1.5;
+            }
+
+            int dano = (int) Math.round(
+                    atacante.calcularDano() * multiplicador);
+            dano -= alvo.getDefesa();
+            System.out.println("Multiplicador do D20: "
+                    + multiplicador + "x.");
+            if (dano < 1) {
+                dano = 1;
+            }
+            alvo.receberDano(dano);
+        }
+
         int vidaPerdida = vidaAntes - alvo.getVida();
         if (!(atacante instanceof Inimigo)) {
             danoTotal += vidaPerdida;
         }
 
-        System.out.println(atacante.getNome() + " causa " + vidaPerdida
+        System.out.println(atacante.getNome() + " causou " + vidaPerdida
                 + " de dano em " + alvo.getNome() + ".");
         System.out.println("Vida de " + alvo.getNome() + ": "
                 + alvo.getVida() + "/" + alvo.getVidaInicial());
-        return vidaPerdida;
     }
 
     // Mostra os resultados da partida quando ela termina.
