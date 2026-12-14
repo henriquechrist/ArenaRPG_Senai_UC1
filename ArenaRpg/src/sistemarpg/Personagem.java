@@ -2,12 +2,14 @@ package sistemarpg;
 
 // Superclasse com os dados e comportamentos comuns dos personagens.
 public class Personagem {
+    // Identificacao e atributos comuns a todas as classes.
     private String nome;
     private int nivel;
     private int vida;
     private int vidaInicial;
     private int defesa;
 
+    // Define os dados iniciais e inicia a vida no valor maximo.
     public Personagem(String nome, int nivel, int vidaInicial, int defesa) {
         this.nome = nome;
         this.nivel = nivel;
@@ -16,6 +18,7 @@ public class Personagem {
         this.defesa = defesa;
     }
 
+    // Retorna os dados comuns usados pelo jogo.
     public String getNome() {
         return nome;
     }
@@ -36,6 +39,7 @@ public class Personagem {
         return defesa;
     }
 
+    // Aumenta o nivel e concede dez pontos de vida maxima e atual.
     public void subirNivel() {
         nivel++;
         vidaInicial += 10;
@@ -47,6 +51,7 @@ public class Personagem {
         return 0;
     }
 
+    // Aplica dano sem permitir que a vida fique negativa.
     public void receberDano(int dano) {
         if (dano > 0) {
             if (dano >= vida) {
@@ -57,6 +62,7 @@ public class Personagem {
         }
     }
 
+    // Recupera vida sem ultrapassar o valor inicial/maximo.
     public void curar(int quantidade) {
         if (quantidade > 0) {
             vida += quantidade;
@@ -66,6 +72,7 @@ public class Personagem {
         }
     }
 
+    // Cria uma representacao simples dos dados do personagem.
     @Override
     public String toString() {
         return "Personagem{"
