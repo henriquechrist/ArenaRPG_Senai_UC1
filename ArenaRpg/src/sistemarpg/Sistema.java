@@ -1,206 +1,107 @@
-package sistemarpg;                         // Sistema RPG
+package sistemarpg;
 
-public class Personagem {
-    // Códigos de cores ANSI para deixar o console bonito (sem bibliotecas externas)
-    public static final String RESET = "\u001B[0m";
-    public static final String NEGRITO = "\u001B[1m";
-    public static final String VERDE = "\u001B[32m";
-    public static final String AMARELO = "\u001B[33m";
-    public static final String VERMELHO = "\u001B[31m";
-    public static final String CIANO = "\u001B[36m";
-    public static final String CINZA = "\u001B[90m";
+import java.util.Scanner;
 
-    // Atributos obrigatórios do projeto
-    private String nome;
-    private int nivel;
-    private int vida;
-    private int vidaInicial;
-    private int defesa;
+public class Sistema {
 
-    // Estatísticas extras do sistema de vida
-    private int danoTotalRecebido;
-    private int curaTotalRecebida;
-    private int golpesRecebidos;
-    private int pocoesUsadas;
-
-    public Personagem(String nome, int nivel, int vidaInicial, int defesa) {
-        this.nome = nome;
-        this.nivel = nivel;
-        this.vidaInicial = Math.max(1, vidaInicial);
-        this.vida = this.vidaInicial;
-        this.defesa = Math.max(0, defesa);
-        this.danoTotalRecebido = 0;
-        this.curaTotalRecebida = 0;
-        this.golpesRecebidos = 0;
-        this.pocoesUsadas = 0;
+    public static void main(String[] args) {
+        Arena arena = new Arena();
+        Scanner scanner = new Scanner(System.in);
+        executarMenu(arena, scanner);
     }
 
-    // --- Getters obrigatórios ---
-    public String getNome() {
-        return nome;
+    private static void executarMenu(Arena arena, Scanner scanner) {
+        int opcao;
+
+        do {
+            System.out.println("\n========== ARENA RPG ==========");
+            System.out.println("1 - Cadastrar personagem");
+            System.out.println("2 - Listar personagens");
+            System.out.println("3 - Atacar");
+            System.out.println("4 - Defender");
+            System.out.println("5 - Curar");
+            System.out.println("6 - Relatório");
+            System.out.println("0 - Sair");
+            System.out.print("Escolha uma opção: ");
+
+            opcao = Integer.parseInt(scanner.nextLine());
+
+            switch (opcao) {
+                case 1:
+                    cadastrarPersonagem(arena, scanner);
+                    break;
+                case 2:
+                    arena.listar();
+                    break;
+                case 3:
+                    System.out.print("Nome do atacante: ");
+                    String atacante = scanner.nextLine();
+                    System.out.print("Nome do alvo: ");
+                    String alvo = scanner.nextLine();
+                    arena.atacar(atacante, alvo);
+                    break;
+                case 4:
+                    System.out.print("Nome do personagem: ");
+                    arena.defender(scanner.nextLine());
+                    break;
+                case 5:
+                    System.out.print("Nome do personagem: ");
+                    arena.curar(scanner.nextLine());
+                    break;
+                case 6:
+                    arena.relatorio();
+                    break;
+                case 0:
+                    System.out.println("\nSaindo da arena...");
+                    break;
+                default:
+                    System.out.println("\nOpção inválida!");
+                    break;
+            }
+        } while (opcao != 0);
     }
 
-    public int getNivel() {
-        return nivel;
-    }
+    private static void cadastrarPersonagem(Arena arena, Scanner scanner) {
+        System.out.print("Nome: ");
+        String nome = scanner.nextLine();
 
-    public int getVida() {
-        return vida;
-    }
+        System.out.print("Nível: ");
+        int nivel = Integer.parseInt(scanner.nextLine());
 
-    public int getVidaInicial() {
-        return vidaInicial;
-    }
+        System.out.println("\nEscolha a classe:");
+        System.out.println("1 - Guerreiro");
+        System.out.println("2 - Mago");
+        System.out.println("3 - Arqueiro");
+        System.out.println("4 - Bárbaro");
+        int classe = Integer.parseInt(scanner.nextLine());
 
-    public int getDefesa() {
-        return defesa;
-    }
+        System.out.print("Atributo próprio (1 a 10): ");
+        int atributo = Integer.parseInt(scanner.nextLine());
 
-    // --- Getters das estatísticas extras ---
-    public int getDanoTotalRecebido() {
-        return danoTotalRecebido;
-    }
-
-    public int getCuraTotalRecebida() {
-        return curaTotalRecebida;
-    }
-
-    public int getGolpesRecebidos() {
-        return golpesRecebidos;
-    }
-
-    public int getPocoesUsadas() {
-        return pocoesUsadas;
-    }
-
-    public String getNomeClasse() {
-        return this.getClass().getSimpleName();
-    }
-
-    // --- Combate e Sistema de Vida ---
-
-    public int calcularDano() {
-        return 0; // Sobrescrito com @Override nas subclasses
-    }
-
-    public void receberDano(int dano) {
-        if (dano <= 0 || !estaVivo()) {
+        if (nivel <= 0 || atributo < 1 || atributo > 10) {
+            System.out.println("Nível ou atributo inválido!");
             return;
         }
-        int vidaAntes = this.vida;
-        this.vida = Math.max(0, this.vida - dano);
-        this.danoTotalRecebido += (vidaAntes - this.vida);
-        this.golpesRecebidos++;
-    }
 
-    public int curar(int quantidade) {
-        if (quantidade <= 0 || !estaVivo() || estaComVidaCheia()) {
-            return 0;
-        }
-        int vidaAntes = this.vida;
-        this.vida = Math.min(this.vidaInicial, this.vida + quantidade);
-        int recuperado = this.vida - vidaAntes;
-        this.curaTotalRecebida += recuperado;
-        this.pocoesUsadas++;
-        return recuperado;
-    }
-
-    // --- Estados e Cálculos de Vida ---
-
-    public boolean estaVivo() {
-        return this.vida > 0;
-    }
-
-    public boolean estaDerrotado() {
-        return this.vida == 0;
-    }
-
-    public boolean estaComVidaCheia() {
-        return this.vida == this.vidaInicial;
-    }
-
-    public boolean estaAbaixoDaMetade() {
-        return this.vida < (this.vidaInicial / 2.0);
-    }
-
-    public boolean estaCritico() {
-        return estaVivo() && getPercentualVida() <= 25.0;
-    }
-
-    public int getVidaPerdida() {
-        return this.vidaInicial - this.vida;
-    }
-
-    public double getPercentualVida() {
-        return (this.vida * 100.0) / this.vidaInicial;
-    }
-
-    public String getCorVida() {
-        if (!estaVivo()) {
-            return CINZA;
-        }
-        double percentual = getPercentualVida();
-        if (percentual > 50.0) {
-            return VERDE;
-        } else if (percentual > 25.0) {
-            return AMARELO;
-        } else {
-            return VERMELHO;
-        }
-    }
-
-    public String getStatusVida() {
-        if (!estaVivo()) {
-            return CINZA + "[DERROTADO]" + RESET;
-        } else if (estaCritico()) {
-            return VERMELHO + NEGRITO + "[CRÍTICO!]" + RESET;
-        } else if (estaAbaixoDaMetade()) {
-            return AMARELO + "[FERIDO]" + RESET;
-        } else {
-            return VERDE + "[SAUDÁVEL]" + RESET;
-        }
-    }
-
-    public String getBarraDeVida() {
-        int totalBlocos = 15;
-        int blocosCheios = (int) Math.round((this.vida * totalBlocos) / (double) this.vidaInicial);
-        String cor = getCorVida();
-        String barra = cor + "[";
-
-        for (int i = 0; i < totalBlocos; i++) {
-            if (i < blocosCheios) {
-                barra += "█";
-            } else {
-                barra += "░";
-            }
+        Personagem personagem;
+        switch (classe) {
+            case 1:
+                personagem = new Guerreiro(nome, nivel, atributo);
+                break;
+            case 2:
+                personagem = new Mago(nome, nivel, atributo);
+                break;
+            case 3:
+                personagem = new Arqueiro(nome, nivel, atributo);
+                break;
+            case 4:
+                personagem = new Barbaro(nome, nivel, atributo);
+                break;
+            default:
+                System.out.println("Classe inválida!");
+                return;
         }
 
-        int percentual = (int) Math.round(getPercentualVida());
-        return barra + "]" + RESET + " " + this.vida + "/" + this.vidaInicial + " (" + percentual + "%)";
-    }
-
-    // Card completo para usar na opção 3 (Buscar personagem)
-    public String getFichaDetalhada() {
-        return CIANO + "╔══════════════════════════════════════════════╗\n" + RESET
-                + CIANO + "║ " + RESET + NEGRITO + getNomeClasse().toUpperCase() + " - " + nome + RESET + " (Nível " + nivel + ")\n"
-                + CIANO + "╠══════════════════════════════════════════════╣\n" + RESET
-                + CIANO + "║ " + RESET + "HP:     " + getBarraDeVida() + "\n"
-                + CIANO + "║ " + RESET + "Status: " + getStatusVida() + "\n"
-                + CIANO + "║ " + RESET + "Defesa: " + defesa + " | Dano Base: " + calcularDano() + "\n"
-                + CIANO + "╠══════════════════════════════════════════════╣\n" + RESET
-                + CIANO + "║ " + RESET + "Golpes sofridos: " + golpesRecebidos + " | Dano recebido: " + danoTotalRecebido + "\n"
-                + CIANO + "║ " + RESET + "Poções usadas:   " + pocoesUsadas + " | Vida curada:   " + curaTotalRecebida + "\n"
-                + CIANO + "╚══════════════════════════════════════════════╝" + RESET;
-    }
-
-    // Resumo em 1 linha para usar na opção 2 (Listar personagens)
-    @Override
-    public String toString() {
-        return NEGRITO + getNomeClasse() + RESET
-                + " | " + nome
-                + " | Nv." + nivel
-                + " | HP: " + getBarraDeVida()
-                + " " + getStatusVida()
-                + " | Def: " + defesa;
+        arena.cadastrar(personagem);
     }
 }
