@@ -1,4 +1,6 @@
 package sistemarpg;
+
+// Superclasse com os dados e comportamentos comuns dos personagens.
 public class Personagem {
     private String nome;
     private int nivel;
@@ -34,6 +36,13 @@ public class Personagem {
         return defesa;
     }
 
+    public void subirNivel() {
+        nivel++;
+        vidaInicial += 10;
+        vida += 10;
+    }
+
+    // As subclasses sobrescrevem este metodo com o dano de cada classe.
     public int calcularDano() {
         return 0;
     }
@@ -48,12 +57,14 @@ public class Personagem {
         }
     }
 
-public void curar(int quantidade) {
-    if (quantidade > 0) {
-        vida = Math.min(vidaInicial, vida + quantidade);
+    public void curar(int quantidade) {
+        if (quantidade > 0) {
+            vida += quantidade;
+            if (vida > vidaInicial) {
+                vida = vidaInicial;
+            }
+        }
     }
-}
-
 
     @Override
     public String toString() {

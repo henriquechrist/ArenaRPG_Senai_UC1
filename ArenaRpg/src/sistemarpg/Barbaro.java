@@ -1,5 +1,6 @@
 package sistemarpg;
 
+// Subclasse de Personagem: dobra o dano quando a vida fica abaixo da metade.
 public class Barbaro extends Personagem {
     private int furia;
 

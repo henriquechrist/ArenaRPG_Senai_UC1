@@ -1,5 +1,6 @@
 package sistemarpg;
 
+// Subclasse de Personagem: calcula o dano com base no nivel e na forca.
 public class Guerreiro extends Personagem {
     private int forca;
 

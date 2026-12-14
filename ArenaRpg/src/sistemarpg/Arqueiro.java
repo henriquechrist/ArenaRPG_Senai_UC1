@@ -1,5 +1,6 @@
 package sistemarpg;
 
+// Subclasse de Personagem: calcula o dano com base no nivel e na precisao.
 public class Arqueiro extends Personagem {
     private int precisao;
 

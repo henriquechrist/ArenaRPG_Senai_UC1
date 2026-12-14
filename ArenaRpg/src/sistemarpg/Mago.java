@@ -1,5 +1,6 @@
 package sistemarpg;
 
+// Subclasse de Personagem: calcula o dano com base no nivel e no poder magico.
 public class Mago extends Personagem {
     private int poderMagico;
 
